@@ -1,0 +1,873 @@
+/* style.css */
+
+/* Reset e tipografia */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    min-height: 100vh; /* Garante que o body ocupe toda a altura */
+    display: flex; /* Para layouts de página completa */
+    flex-direction: column;
+}
+
+/* Variáveis de cores (para facilitar a manutenção) */
+:root {
+    --instagram-blue: #0095f6;
+    --instagram-red: #ed4956;
+    --border-color: #dbdbdb;
+    --text-color: #262626;
+    --background-color: #fafafa;
+    --white: #fff;
+    --light-grey-bg: #efefef; /* Fundo mais claro para inputs/botões */
+    --placeholder-color: #8e8e8e;
+}
+
+/* --- Estilos para Páginas de Autenticação (Cadastro/Login) --- */
+/* O body nas páginas de auth terá um flexbox para centralizar o container */
+body.auth-page {
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.auth-container { /* Aplicado em .container para login/cadastro */
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 40px;
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.03);
+    margin: auto; /* Centraliza verticalmente se o body não for flex */
+}
+
+.auth-container h1 {
+    font-family: 'Grand Hotel', cursive;
+    font-size: 48px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.auth-container .erro { /* Para mensagens de erro */
+    color: var(--instagram-red);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.auth-container label {
+    font-size: 12px; /* Labels um pouco menores */
+    color: var(--placeholder-color);
+    text-align: left;
+    margin-bottom: -5px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.auth-container input[type="text"],
+.auth-container input[type="email"],
+.auth-container input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--light-grey-bg); /* Fundo do input */
+    font-size: 14px;
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.auth-container input:focus {
+    border-color: #a8a8a8;
+    background-color: var(--white); /* Fundo branco ao focar */
+}
+
+.auth-container button[type="submit"] {
+    background-color: var(--instagram-blue);
+    color: var(--white);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+    opacity: 0.8; /* Um pouco menos opaco como default */
+}
+
+.auth-container button[type="submit"]:hover {
+    opacity: 1; /* Opacidade total no hover */
+}
+
+.auth-container p {
+    font-size: 14px;
+    color: var(--text-color);
+    margin-top: 20px;
+}
+
+.auth-container p a {
+    color: var(--instagram-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-container p a:hover {
+    text-decoration: underline;
+}
+
+/* --- Barra superior (Header) --- */
+header {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    position: sticky; /* Sticky em vez de fixed para não cobrir tanto conteúdo */
+    top: 0;
+    left: 0;
+    z-index: 100;
+    height: 60px;
+    flex-shrink: 0; /* Impede que o header encolha */
+}
+
+header h1 {
+    font-family: 'Grand Hotel', cursive;
+    font-size: 28px;
+    color: var(--text-color);
+    flex-grow: 1;
+    text-align: left; /* Alinha o logo à esquerda como no Instagram */
+}
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+header nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 22px; /* Tamanho para ícones */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-weight: normal; /* Garante que os links de navegação não sejam negritos */
+}
+header nav a:hover {
+    opacity: 0.7;
+}
+
+/* Estilo para o sininho de notificação */
+#notif-bell {
+    position: relative;
+    font-size: 22px; /* Tamanho do ícone de sino */
+    color: var(--text-color);
+    margin-left: 20px; /* Espaçamento após a navegação */
+    cursor: pointer;
+}
+#notif-count {
+    background: var(--instagram-red);
+    color: var(--white);
+    font-size: 10px; /* Tamanho menor para a contagem */
+    padding: 2px 5px;
+    border-radius: 50%;
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    display: none; /* Escondido por padrão */
+    font-weight: 600;
+    line-height: 1; /* Ajusta a altura da linha para o número */
+}
+
+
+/* Container principal de conteúdo (usado no feed e perfil) */
+.container {
+    width: 100%;
+    max-width: 600px; /* Max-width para conteúdo principal */
+    margin: 30px auto 50px auto; /* Ajuste para o header sticky */
+    padding: 0 16px; /* Padding nas laterais para telas pequenas */
+    flex-grow: 1; /* Permite que o container se expanda */
+}
+
+/* --- Estilos para o Formulário de Nova Postagem (index.php) --- */
+.container > form[enctype="multipart/form-data"] { /* Direciona para o form de posts */
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.03);
+}
+.container > form[enctype="multipart/form-data"] textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--light-grey-bg);
+    font-size: 14px;
+    color: var(--text-color);
+    outline: none;
+    resize: vertical; /* Permite redimensionar verticalmente */
+    min-height: 80px;
+}
+.container > form[enctype="multipart/form-data"] input[type="file"] {
+    font-size: 14px;
+    color: var(--text-color);
+    padding: 5px 0;
+}
+.container > form[enctype="multipart/form-data"] button[type="submit"] {
+    background-color: var(--instagram-blue);
+    color: var(--white);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.container > form[enctype="multipart/form-data"] button[type="submit"]:hover {
+    background-color: #007bb5;
+}
+
+
+/* --- Feed de posts (index.php) --- */
+.post {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.03);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+}
+
+.post-header img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 12px;
+    object-fit: cover;
+}
+
+.post-header strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+.post-header small { /* Estilo para a data no post header */
+    color: var(--placeholder-color);
+    font-size: 12px;
+    margin-left: 5px;
+}
+.post-header > div { /* Para o div que envolve nome e data */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.post-header > div small {
+    margin-left: 0; /* Resetar margem para que fique abaixo do nome */
+    margin-top: -3px; /* Aproxima da linha de cima */
+}
+
+
+/* Conteúdo da postagem */
+.post img.post-imagem {
+    width: 100%;
+    display: block;
+    /* Imagens do Instagram não têm bordas superior/inferior explícitas */
+}
+
+.post p {
+    padding: 0 16px 10px 16px; /* Padding ajustado */
+    font-size: 14px;
+    margin-bottom: 8px;
+    word-break: break-word;
+    color: var(--text-color);
+}
+.post p strong {
+    font-weight: 600;
+    margin-right: 5px;
+}
+.post p .hashtag, .post p .mention { /* Placeholder para hashtags/menções */
+    color: #00376b;
+    text-decoration: none;
+}
+.post p .hashtag:hover, .post p .mention:hover {
+    text-decoration: underline;
+}
+
+
+/* Botões de ação (Curtir) */
+.post-actions {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px 8px 16px;
+    gap: 10px; /* Espaçamento entre ícones e texto */
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.post-actions button.curtir-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px; /* Tamanho do ícone de coração */
+    color: var(--text-color); /* Cor padrão do coração (preto/cinza) */
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.post-actions button.curtir-btn.liked,
+.post-actions button.curtir-btn:active { /* Coração vermelho ao clicar/curtir */
+    color: var(--instagram-red);
+}
+
+.post-actions button.curtir-btn:hover {
+    opacity: 0.7;
+}
+
+.post-actions span { /* Para a contagem de curtidas */
+    font-weight: 600;
+    margin-right: 5px; /* Espaçamento entre o número e a palavra "curtidas" */
+}
+
+
+/* Comentários */
+ul.comments-list { /* Adicionei uma classe para diferenciar de outros ULs */
+    list-style: none;
+    padding: 0 16px; /* Padding nas laterais */
+    max-height: 150px; /* Altura máxima para overflow */
+    overflow-y: auto;
+    border-top: 1px solid var(--border-color); /* Separador de comentários */
+    margin-top: 10px;
+    padding-top: 10px;
+}
+ul.comments-list li {
+    padding: 5px 0;
+    font-size: 14px;
+    color: var(--text-color);
+}
+ul.comments-list li strong {
+    font-weight: 600;
+    margin-right: 5px;
+}
+ul.comments-list li small { /* Para o timestamp do comentário */
+    color: #8e8e8e;
+    font-size: 11px;
+    margin-left: 6px;
+}
+
+form.comentario-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 14px 16px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 10px;
+}
+
+form.comentario-form input[type="text"] {
+    flex: 1;
+    padding: 8px 0; /* Apenas padding vertical, sem horizontal para input */
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--text-color);
+    background: transparent; /* Fundo transparente */
+}
+form.comentario-form input[type="text"]::placeholder {
+    color: var(--placeholder-color);
+}
+
+form.comentario-form button[type="submit"] {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--instagram-blue);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    opacity: 0.4; /* Estado inicial desabilitado */
+    pointer-events: none; /* Desabilita clique */
+}
+form.comentario-form button[type="submit"].active { /* Adicione JS para ativar */
+    opacity: 1;
+    pointer-events: auto;
+}
+form.comentario-form button[type="submit"]:hover {
+    opacity: 0.8;
+}
+
+
+/* --- Perfil (perfil.php) --- */
+.profile-section { /* Criar um div com esta classe para envolver o conteúdo do perfil */
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.03);
+}
+
+.profile-header { /* Seu div.profile-header */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    width: 100%;
+    text-align: center; /* Centraliza o texto se quebrar linha */
+}
+.profile-header > img { /* Seu avatar do perfil */
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-right: 40px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+.profile-header > div { /* O div que contém h2, p e form */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left; /* Alinha o texto à esquerda */
+}
+.profile-header > div h2 {
+    font-size: 28px;
+    font-weight: 300;
+    margin-bottom: 5px;
+}
+.profile-header > div p { /* Contagem de postagens */
+    font-size: 16px;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    padding: 0; /* Remove padding extra do <p> */
+}
+.profile-header > div form { /* Formulário de atualização do perfil */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 250px; /* Limita a largura do formulário */
+}
+.profile-header > div form input[type="text"],
+.profile-header > div form input[type="file"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--light-grey-bg);
+    font-size: 14px;
+    color: var(--text-color);
+    outline: none;
+}
+.profile-header > div form button[type="submit"] {
+    background-color: var(--light-grey-bg);
+    color: var(--text-color);
+    padding: 8px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.profile-header > div form button[type="submit"]:hover {
+    background-color: var(--white);
+    border-color: #a8a8a8;
+}
+
+/* Grid de fotos do perfil */
+.profile-posts-grid { /* Novo nome para o div que contém o grid */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px; /* Espaçamento menor entre as fotos */
+    margin-top: 20px;
+    width: 100%;
+}
+.profile-post-item { /* Cada item no grid */
+    background: var(--light-grey-bg); /* Fundo para posts sem imagem */
+    border: 1px solid var(--border-color); /* Borda sutil */
+    border-radius: 0; /* Sem borda arredondada para o grid de fotos */
+    overflow: hidden;
+    aspect-ratio: 1 / 1; /* Mantém as imagens quadradas */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-post-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+.profile-post-item p { /* Para posts sem imagem, mostrando o conteúdo */
+    font-size: 13px;
+    color: var(--text-color);
+    padding: 10px;
+    text-align: center;
+    word-break: break-word;
+}
+
+
+/* --- Chat (Direct - chat.php) --- */
+
+/* --- Chat (Direct - chat.php) --- */
+.chat-page-container { /* Adicione esta classe ao seu .container no chat.php */
+    display: flex;
+    gap: 0; /* Remove o gap para usar bordas */
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    min-height: 600px; /* Altura mínima para o chat */
+    margin-top: 30px; /* Ajuste para o header sticky */
+    overflow: hidden; /* Garante que os cantos arredondados funcionem */
+}
+
+.chat-sidebar {
+    width: 30%;
+    border-right: 1px solid var(--border-color);
+    padding: 10px;
+    flex-shrink: 0; /* Impede que a sidebar encolha */
+    overflow-y: auto; /* Para listar muitos usuários */
+}
+.chat-sidebar h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.usuarios { /* Sua lista de usuários */
+    list-style: none;
+    padding: 0;
+    margin-bottom: 0;
+}
+.usuarios li.usuario { /* Cada item de usuário */
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--white);
+    border-radius: 8px; /* Levemente arredondado */
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: none;
+    /* Removido font-size e font-weight daqui, pois serão aplicados no .user-name */
+    /* Removido color daqui, pois será aplicado no .user-name */
+}
+.usuarios li.usuario:hover {
+    background: var(--light-grey-bg);
+}
+.usuarios li.usuario.active { /* Para o usuário selecionado */
+    background: var(--light-grey-bg);
+}
+.usuarios li.usuario img { /* <--- INSERÇÃO/CORREÇÃO AQUI para imagem na lista de usuários */
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+    flex-shrink: 0; /* Impede que a imagem encolha */
+}
+/* Removido o `::before` de placeholder, já que agora estamos lidando com `<img>` diretamente */
+.usuarios li.usuario .user-name { /* <--- INSERÇÃO/CORREÇÃO AQUI para o nome do usuário na lista */
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    flex-grow: 1; /* Permite que o nome ocupe espaço */
+    white-space: nowrap; /* Impede que o nome quebre linha */
+    overflow: hidden; /* Esconde o excesso */
+    text-overflow: ellipsis; /* Adiciona "..." se o nome for muito longo */
+}
+
+
+.chat-main { /* O div que envolve a caixa de chat e o formulário */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.chat-header { /* Adicione este div na parte superior do chat-main */
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--border-color);
+    /* Removido font-size e font-weight daqui, pois serão aplicados no .user-name dentro do header */
+    /* Removido color daqui, pois será aplicado no .user-name dentro do header */
+    flex-shrink: 0; /* Impede que o header encolha */
+}
+.chat-header img { /* <--- INSERÇÃO/CORREÇÃO AQUI para imagem no cabeçalho do chat */
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.chat-header .user-name { /* <--- INSERÇÃO/CORREÇÃO AQUI para o nome do usuário no cabeçalho */
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.chat-box { /* Sua caixa de mensagens */
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    scroll-behavior: smooth; /* Rolagem suave para novas mensagens */
+}
+
+/* Estilos para as bolhas de mensagem */
+.message-bubble { /* Adicione esta classe aos <p> de mensagens */
+    margin: 6px 0;
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    align-self: flex-start;
+    word-break: break-word;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.message-bubble.own {
+    background: #e0f2fe; /* Azul claro do Instagram para próprias mensagens */
+    align-self: flex-end;
+}
+
+.message-bubble.other {
+    background: var(--light-grey-bg); /* Cinza claro para mensagens do outro */
+    align-self: flex-start;
+}
+
+.message-bubble small { /* Timestamp dentro da bolha */
+    display: block;
+    font-size: 10px;
+    color: var(--placeholder-color);
+    margin-top: 4px;
+    text-align: inherit;
+}
+
+.chat-input-form { /* Seu formulário de chat */
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-top: 1px solid var(--border-color);
+    gap: 10px;
+    background: var(--white);
+    flex-shrink: 0; /* Impede que o form encolha */
+}
+.chat-input-form input[type="text"] {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+    background-color: var(--light-grey-bg);
+    color: var(--text-color);
+}
+.chat-input-form input[type="text"]::placeholder {
+    color: var(--placeholder-color);
+}
+.chat-input-form button[type="submit"] {
+    background: none;
+    border: none;
+    color: var(--instagram-blue);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 12px;
+}
+.chat-input-form button[type="submit"]:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    /* ... (Mantenha o restante do CSS de media query inalterado) ... */
+
+    /* Garante que as imagens do chat sejam pequenas em telas menores também */
+    .usuarios li.usuario img {
+        width: 35px; /* Ligeiramente menor em mobile */
+        height: 35px;
+    }
+    .chat-header img {
+        width: 28px; /* Ligeiramente menor em mobile */
+        height: 28px;
+    }
+}
+
+@media (max-width: 500px) {
+    /* ... (Mantenha o restante do CSS de media query inalterado) ... */
+    .usuarios li.usuario img {
+        width: 30px;
+        height: 30px;
+    }
+    .chat-header img {
+        width: 24px;
+        height: 24px;
+    }
+}
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 0;
+        margin-top: 70px;
+    }
+    header {
+        padding: 10px 15px;
+        height: 50px;
+    }
+    header h1 {
+        font-size: 24px;
+    }
+    header nav {
+        gap: 15px;
+    }
+    header nav a {
+        font-size: 20px;
+    }
+    #notif-bell {
+        margin-left: 15px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .profile-header > img {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    .profile-header > div {
+        align-items: center;
+        text-align: center;
+    }
+    .profile-header > div h2 {
+        font-size: 24px;
+    }
+    .profile-header > div form {
+        max-width: none;
+    }
+
+    .chat-page-container {
+        flex-direction: column;
+        min-height: auto;
+    }
+    .chat-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        max-height: 250px; /* Limita a altura da lista de usuários em mobile */
+    }
+    .chat-main {
+        width: 100%;
+    }
+    .chat-header {
+        justify-content: center; /* Centraliza o nome do usuário no cabeçalho do chat */
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        font-size: 15px;
+    }
+    .container {
+        margin-top: 60px;
+    }
+    .auth-container {
+        padding: 30px 20px;
+        border-radius: 0; /* Sem bordas arredondadas em mobile */
+        border-left: none;
+        border-right: none;
+        max-width: none; /* Ocupa a largura total */
+    }
+    .auth-container h1 {
+        font-size: 40px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+    .post {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+    .post-header {
+        padding: 10px 12px;
+    }
+    .post-actions {
+        padding: 8px 12px;
+    }
+    ul.comments-list {
+        padding: 0 12px;
+    }
+    form.comentario-form {
+        padding: 8px 12px;
+    }
+    .profile-header > img {
+        width: 70px;
+        height: 70px;
+    }
+    .profile-header > div h2 {
+        font-size: 22px;
+    }
+    .profile-posts-grid {
+        gap: 2px; /* Espaçamento ainda menor no grid de fotos */
+    }
+
+    .chat-page-container {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+    .chat-input-form input[type="text"] {
+        padding: 8px 12px;
+    }
+}
