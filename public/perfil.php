@@ -14,7 +14,7 @@ $user = $stmt->fetch();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action']=='update_profile') {
     $nome = $_POST['nome'] ?? $user['nome'];
-    $fotoNome = $user['foto'];
+    $fotoNome = $user['foto_perfil'];
     if (isset($_FILES['foto']) && $_FILES['foto']['error'] === 0) {
         $ext = strtolower(pathinfo($_FILES['foto']['name'], PATHINFO_EXTENSION));
         $allow = ['jpg','jpeg','png','webp','gif'];
@@ -23,17 +23,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             move_uploaded_file($_FILES['foto']['tmp_name'], __DIR__.'/../uploads/'.$fotoNome);
         }
     }
-    $stmt = $pdo->prepare("UPDATE users SET nome=?, foto=? WHERE id=?");
+    $stmt = $pdo->prepare("UPDATE users SET nome=?, foto_perfil=? WHERE id=?");
     $stmt->execute([$nome, $fotoNome, $user_id]);
     $_SESSION['nome'] = $nome;
-    $_SESSION['foto'] = $fotoNome;
+    $_SESSION['foto_perfil'] = $fotoNome;
     header('Location: perfil.php');
     exit;
 }
 
-$stmt2 = $pdo->prepare("SELECT * FROM posts WHERE user_id=? ORDER BY data_criacao DESC");
+$stmt2 = $pdo->prepare("SELECT * FROM posts WHERE user_id=? ORDER BY created_at DESC");
 $stmt2->execute([$user_id]);
-$posts = $stmt2->fetchAll();
+$posts = $stmt2->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -55,7 +55,7 @@ $posts = $stmt2->fetchAll();
 
 <div class="container">
     <div class="profile-header">
-        <img src="<?= $user['foto'] ? '../uploads/'.$user['foto'] : 'https://via.placeholder.com/80' ?>" alt="Foto perfil">
+        <img src="<?= $user['foto_perfil'] ? '../uploads/'.$user['foto_perfil'] : 'https://via.placeholder.com/80' ?>" alt="Foto perfil">
         <div>
             <h2><?= htmlspecialchars($user['nome'], ENT_QUOTES) ?></h2>
             <p><?= count($posts) ?> postagens</p>

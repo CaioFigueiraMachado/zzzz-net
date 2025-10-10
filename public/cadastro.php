@@ -6,12 +6,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'];
     $senha = password_hash($_POST['senha'], PASSWORD_DEFAULT);
 
-    $stmt = $pdo->prepare("INSERT INTO users (nome,email,senha) VALUES (?,?,?)");
-    if ($stmt->execute([$nome,$email,$senha])) {
-        header('Location: login.php');
-        exit;
+    // Verifica se o e-mail já existe
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM users WHERE email = ?");
+    $stmt->execute([$email]);
+    if ($stmt->fetchColumn() > 0) {
+        $erro = "Este e-mail já está cadastrado!";
     } else {
-        $erro = "Erro ao cadastrar usuário.";
+        $stmt = $pdo->prepare("INSERT INTO users (nome,email,senha) VALUES (?,?,?)");
+        if ($stmt->execute([$nome,$email,$senha])) {
+            header('Location: login.php');
+            exit;
+        } else {
+            $erro = "Erro ao cadastrar usuário.";
+        }
     }
 }
 ?>
